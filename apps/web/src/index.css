@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-eko-bg: #0a0b0c;
+  --color-eko-panel: #111214;
+  --color-eko-raised: #17181b;
+  --color-eko-border: #26282c;
+  --color-eko-text: #e8eaed;
+  --color-eko-text-secondary: #9ba1a8;
+  --color-eko-text-muted: #5c6167;
+  --color-eko-accent: #4ade80;
+  --color-eko-amber: #f59e0b;
+  --color-eko-red: #ef4444;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-eko-bg);
+  color: var(--color-eko-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  background: var(--color-eko-panel);
+  border: 1px solid var(--color-eko-border);
+  border-radius: 2px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--color-eko-border);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-eko-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.panel-header > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scan-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(74, 222, 128, 0.06) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: sweep 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0);
+  }
+}
+
+.live-pulse {
+  animation: pulse-ring 2.4s ease-in-out infinite;
+}
+
+.event-enter {
+  animation: event-enter 150ms ease-out;
+}
+
+@keyframes event-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.event-flash {
+  border-left: 2px solid var(--color-eko-accent);
+  animation: flash-decay 2s ease-out forwards;
+}
+
+@keyframes flash-decay {
+  from {
+    border-left-color: var(--color-eko-accent);
+    background: rgba(74, 222, 128, 0.08);
+  }
+  to {
+    border-left-color: transparent;
+    background: transparent;
+  }
+}
+
+.meter-bar {
+  transition: width 180ms ease-out;
+}

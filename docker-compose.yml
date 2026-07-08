@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: eko-postgres
+    environment:
+      POSTGRES_USER: eko
+      POSTGRES_PASSWORD: eko
+      POSTGRES_DB: eko
+    ports:
+      - "5432:5432"
+    volumes:
+      - eko_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eko -d eko"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  eko_pg_data:

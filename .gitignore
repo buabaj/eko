@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Runtime data
+apps/api/data/
+apps/api/models/*.onnx
+
+# Generated
+apps/web/src/routeTree.gen.ts
+
+# Env
+.env
+.env.*
